@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: chukta-db
+    environment:
+      POSTGRES_DB: chukta
+      POSTGRES_USER: chukta
+      POSTGRES_PASSWORD: chukta
+    ports:
+      - "5432:5432"
+    volumes:
+      - chukta-data:/var/lib/postgresql/data
+volumes:
+  chukta-data:
