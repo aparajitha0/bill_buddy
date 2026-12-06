@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-charcoal: #161618;
+  --color-charcoal-deep: #111113;
+  --color-charcoal-soft: #222226;
+  --color-dusty: #6B5B7B;
+  --color-dusty-muted: #8A76A3;
+  --color-dusty-light: #A28EBB;
+  --color-dusty-bright: #B8A4D1;
+  --color-gold: #F2C14E;
+  --color-gold-bright: #F7D174;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #161618;
+    color: #B49FCC;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Charcoal Black Frosted Glass Surface System */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(32, 32, 36, 0.72) 0%,
+    rgba(22, 22, 25, 0.66) 60%,
+    rgba(28, 26, 32, 0.74) 100%
+  );
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid rgba(158, 137, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 22px 48px -24px rgba(0, 0, 0, 0.85);
+}
+
+.glass-panel-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(180, 159, 204, 0.36);
+  transform: translateY(-2px);
+}
+
+.glass-input {
+  background: rgba(16, 16, 19, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(138, 118, 163, 0.24);
+  color: #B8A4D1;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.glass-input::placeholder {
+  color: rgba(138, 118, 163, 0.58);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: #9E89B8;
+  box-shadow: 0 0 0 3px rgba(107, 91, 123, 0.24);
+  background: rgba(14, 14, 17, 0.88);
+}
+
+.glass-nav {
+  background: rgba(18, 18, 21, 0.76);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  border-bottom: 1px solid rgba(158, 137, 184, 0.14);
+}
+
+/* 5-Second Cinematic Clip-Path Reveal: thin horizontal line -> full screen */
+@keyframes clipPathApertureReveal {
+  0% {
+    clip-path: inset(49.85% 42% 49.85% 42% round 999px);
+  }
+  16% {
+    clip-path: inset(49.82% 4% 49.82% 4% round 4px);
+  }
+  28% {
+    clip-path: inset(49.2% 0% 49.2% 0% round 0px);
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0% round 0px);
+  }
+}
+
+@keyframes goldApertureTopEdge {
+  0% {
+    transform: translateY(0) scaleX(0.16);
+    opacity: 0.95;
+  }
+  16% {
+    transform: translateY(0) scaleX(0.92);
+    opacity: 0.95;
+  }
+  28% {
+    transform: translateY(-0.8vh) scaleX(1);
+    opacity: 0.85;
+  }
+  92% {
+    transform: translateY(-49.8vh) scaleX(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-50.5vh) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes goldApertureBottomEdge {
+  0% {
+    transform: translateY(0) scaleX(0.16);
+    opacity: 0.95;
+  }
+  16% {
+    transform: translateY(0) scaleX(0.92);
+    opacity: 0.95;
+  }
+  28% {
+    transform: translateY(0.8vh) scaleX(1);
+    opacity: 0.85;
+  }
+  92% {
+    transform: translateY(49.8vh) scaleX(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(50.5vh) scaleX(1);
+    opacity: 0;
+  }
+}
+
+.reveal-aperture-active {
+  animation: clipPathApertureReveal 5s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+  will-change: clip-path;
+}
+
+.reveal-edge-top {
+  animation: goldApertureTopEdge 5s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.reveal-edge-bottom {
+  animation: goldApertureBottomEdge 5s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-aperture-active {
+    animation-duration: 0.01ms !important;
+  }
+  .reveal-edge-top,
+  .reveal-edge-bottom {
+    display: none;
+  }
+}

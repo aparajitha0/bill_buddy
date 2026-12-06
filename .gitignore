@@ -1,0 +1,26 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Node.js / React build & dependencies (covers frontend & frontend-legacy)
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+
+# Java / Spring Boot / Maven build outputs (covers backend)
+target/
+.mvn/
+*.jar
+*.war
+!mvnw-wrapper.jar
+
+# IDEs & OS temporary files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
